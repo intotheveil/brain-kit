@@ -85,6 +85,8 @@ a stranger in one command.
   invisible there and vice versa. Two divergences are DELIBERATE and a naive copy would regress
   them: the root resolution above, and templates living under `templates/`. See §4 L4.
 
+- **Local model available (2026-12-23): `muse-glimmer-1.5:30b-q4_K`** (Meta, text + images + tools) in Ollama on the Windows desktop (Pythia, `http://127.0.0.1:11434`). For bulk, offline or first-draft work; cloud Claude stays the default. Use `num_ctx` 8192. Meta's usage policy forbids military, weapons and nuclear uses and operating critical infrastructure. Limits and how to call it: `D:\local-ai\BRAIN.md` §3.
+
 ---
 
 ## 3. CURRENT STATE
