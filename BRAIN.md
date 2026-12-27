@@ -8,7 +8,7 @@
 > Yes, this repo keeps the discipline it ships. A kit that told you to keep a brain while keeping
 > none would be worth exactly what it cost you.
 
-**Last updated:** 2026-11-05 by Claude Code (Opus 5.5, Windows desktop) — **launch kit: in-browser doctor on the site (shared `lib/diagnose.mjs`), a REAL-run recording (60 → 85 from one real Claude session), og/social preview cards, 19 Hall of Gotchas cards. v0.2.0 GitHub release published (tag at the npm gitHead).** Before that, same day: **0.2.0 built: the crew ships, `setup` + `doctor`, drift ported, receipts + Hall of Gotchas, animated README, GitHub Pages site in `docs/`. `agent-brain-kit` + `claude-brain-kit` 0.2.0 LIVE on npm, all three packages (verify-published 59/0, CI green).** Previously 2026-10-17 — core ported, README example, v0.1.0 release, r/ClaudeAI post made by the operator. Previously 2026-09-13 — **published.** Public on
+**Last updated:** 2026-12-27 by Claude Code (Fable 5.2, Windows desktop) — **status check, 52 days after the last entry: everything published is still green (verify-published 59/0, test-kit 31/0, weekly CI green, site 200), 4 stars, 1 fork, and NO public trace of the 2026-11-10 launch (L9 overdue). A private fleet note that had been pasted into §2 was removed.** Previously 2026-11-05 (Opus 5.5) — **launch kit: in-browser doctor on the site (shared `lib/diagnose.mjs`), a REAL-run recording (60 → 85 from one real Claude session), og/social preview cards, 19 Hall of Gotchas cards. v0.2.0 GitHub release published (tag at the npm gitHead).** Before that, same day: **0.2.0 built: the crew ships, `setup` + `doctor`, drift ported, receipts + Hall of Gotchas, animated README, GitHub Pages site in `docs/`. `agent-brain-kit` + `claude-brain-kit` 0.2.0 LIVE on npm, all three packages (verify-published 59/0, CI green).** Previously 2026-10-17 — core ported, README example, v0.1.0 release, r/ClaudeAI post made by the operator. Previously 2026-09-13 — **published.** Public on
 GitHub (MIT) and live on npm as three packages, verified from the registry by a 39-check harness.
 **Zero stars, zero users, hours old** — which is the honest state and also what blocks the curated
 lists (§4 L1).
@@ -85,7 +85,6 @@ a stranger in one command.
   invisible there and vice versa. Two divergences are DELIBERATE and a naive copy would regress
   them: the root resolution above, and templates living under `templates/`. See §4 L4.
 
-- **Local model available (2026-12-23): `muse-glimmer-1.5:30b-q4_K`** (Meta, text + images + tools) in Ollama on the Windows desktop (Pythia, `http://127.0.0.1:11434`). For bulk, offline or first-draft work; cloud Claude stays the default. Use `num_ctx` 8192. Meta's usage policy forbids military, weapons and nuclear uses and operating critical infrastructure. Limits and how to call it: `D:\local-ai\BRAIN.md` §3.
 
 ---
 
@@ -102,8 +101,18 @@ a stranger in one command.
   (github.com/intotheveil/brain-kit/releases/tag/v0.2.0, run by the operator).
 - **🟢 GitHub social preview set** (operator, 2026-11-05): GraphQL `usesCustomOpenGraphImage: true`,
   serving our 1280×640 `social-preview.png`.
-- **⚪️ Few stars, few users.** It is what L1/L3 are for.
-- **Next: LAUNCH TUESDAY 2026-11-10.** The day-by-day plan is §4 L9. Drafts are in `.launch/` (local, uncommitted).
+- **🟢 Still green on 2026-12-27:** all three packages at 0.2.0, `verify-published.sh` 59/0,
+  `test-kit.mjs` 31/0, the weekly `published` CI job green every week since 2026-11-23, site 200.
+  No code commit since 2026-11-05.
+- **⚪️ 4 stars, 1 fork, 1 watcher, no issues or PRs.** All four stars are dated 2026-11-05/06, so
+  none arrived after the planned launch day. npm downloads 2026-11-05 to 2026-12-26: 399 / 483 / 404
+  (`agent-brain-kit` / `claude-brain-kit` / scoped alias). Counts that even across three names are
+  probably mostly mirrors and bots (an inference, not measured); do not read them as users.
+- **🟡 The launch (L9) has no public trace.** Hacker News search finds no Show HN for this repo, and
+  the star dates agree. Whether anything went out on X, Reddit or LinkedIn is unknown to the brain:
+  the operator has to say. `.launch/` drafts are untouched since 2026-11-05.
+- **Next: the operator decides** whether to run the L9 plan on a new date. L1 is no longer blocked
+  by age (the repo is over 14 days old), only by the wish to have users first.
 
 ---
 
@@ -111,13 +120,13 @@ a stranger in one command.
 
 | id  | sev | type | summary | status | added |
 | --- | --- | ---- | ------- | ------ | ----- |
-| L1  | 🟡 | task | **DEFERRED by the operator 2026-09-13 — another time.** Submit to `hesreallyhim/awesome-claude-code` (54k ★). Their rule: 14 DAYS OLD with continued commits, OR 100+ stars — this repo fails both today and a failing submission is **auto-closed**, so the earliest it can even be attempted is ≈ 2026-09-27. Must go via their web issue form (not a PR, not the API) or you risk an interaction restriction. Prepared entry text is in the private fleet notes. **Their own CONTRIBUTING says why this ordering is right: get users, then submit — not the reverse.** | open | 2026-09-13 |
+| L1  | 🟡 | task | **DEFERRED by the operator 2026-09-13 — another time.** Submit to `hesreallyhim/awesome-claude-code` (54k ★). Their rule: 14 DAYS OLD with continued commits, OR 100+ stars — this repo fails both today and a failing submission is **auto-closed**, so the earliest it can even be attempted is ≈ 2026-09-27. Must go via their web issue form (not a PR, not the API) or you risk an interaction restriction. Prepared entry text is in the private fleet notes. **Their own CONTRIBUTING says why this ordering is right: get users, then submit — not the reverse.** **2026-12-27: the 14-day age rule is now met; the stars rule (100+) is not (4). Eligible by age if the operator wants to try.** | open | 2026-09-13 |
 | L2  | 🟡 | task | ~~Post to r/ClaudeAI~~ — **CLOSED 2026-10-17: the operator posted it** from a new account (plain-words draft, no fleet mentions). Watch for replies and stars (L3). A second post in r/ClaudeCode is possible a few days later with changed text. | closed | 2026-09-13 |
-| L3  | 🟡 | task | **Get the first stars.** A submission landing on a 0-star repo converts badly — people check. Blocks L1 and weakens L2. | open | 2026-09-13 |
+| L3  | 🟡 | task | **Get the first stars.** A submission landing on a 0-star repo converts badly — people check. Blocks L1 and weakens L2. **2026-12-27: 4 stars, all from 2026-11-05/06.** | open | 2026-09-13 |
 | L4  | 🟠 | gap | ~~This repo and the private kit it came from will drift, and nothing prevents it~~ — **CLOSED 2026-09-13.** The upstream fleet added `compare-public.sh`, which records a FORK POINT for the 15 shared file pairs and reports which SIDE has moved since. Deliberately not a copier and not an equality check: most shared files legitimately differ (private names stripped, root resolved from this checkout, `templates/` layout), so copying would regress that and demanding equality would be permanently red and ignored. Proven on first real use — it caught a `kit.mjs` fix made upstream and not yet ported, which was then ported here (the flag-as-command fix + `test/test-kit.mjs`). **This repo is the downstream side: changes made HERE still need carrying back, and that is the direction with no one watching it.** | closed | 2026-09-13 |
 | L5  | 🟡 | bug | ~~`claude-brain-kit@0.1.0` is permanently broken on npm~~ — **CLOSED 2026-09-13 as MITIGATED, not fixed.** It published depending on `brain-kit@^0.1.0`, a package the name-similarity guard then made impossible. npm does not allow unpublishing after 72h, so **the bad version stays on the registry forever** and anyone pinning that exact version gets a failure. What was done is all that can be: it is `npm deprecate`d with a pointer, and `latest` is 0.1.2, which resolves correctly. Closed because no action remains — not because the wart is gone. | closed | 2026-09-13 |
 | L6  | 🔵 | idea | ~~No CI~~ — **CLOSED 2026-09-13.** `.github/workflows/verify.yml`, two jobs with different jobs to do: **`repo`** on every push/PR (every shell script parses, the 9 `kit.mjs` unit tests, manifests are valid JSON, no private fleet reference leaked) and **`published`** on a weekly schedule, which downloads all three packages from npm into a throwaway dir and ignores the working tree entirely. The scheduled half is the point — the repo can be healthy while the ARTIFACT is broken, which already happened here when `claude-brain-kit@0.1.0` shipped depending on a package that could never exist. Every step dry-run locally first, which is how the leak-scan was caught matching its own pattern. | closed | 2026-09-13 |
-| L9  | 🟡 | task | **LAUNCH 0.2.0 — Tuesday 2026-11-10.** The operator posts; nothing is posted by an agent. **Tue 10 Nov, 15:00–16:00 Greece (08:00–09:00 US Eastern): Show HN** (link the repo, the HN text as first comment, stay 2 h to answer). **Tue ~18:00–19:00 Greece: X thread** with `docs/assets/real-run.gif` on the first tweet. **Wed 11 Nov: r/ClaudeCode** (check the sidebar rules and flair; not r/ClaudeAI again so soon, at most a short 0.2.0 update there a week later). **Thu 12 Nov: LinkedIn.** **From Fri 13 Nov: one card a day** from `docs/cards/` on X and LinkedIn. **~17 Nov: awesome-claude-code** (L1, web issue form only). Drafts: `.launch/launch-posts.md` in this checkout, LOCAL ONLY (excluded via `.git/info/exclude`; never commit a pre-launch copy). Every post links `https://intotheveil.github.io/brain-kit/#doctor`. Afterwards, record what was posted where, plus stars and HN rank, in §6. | open | 2026-11-05 |
+| L9  | 🟡 | task | **LAUNCH 0.2.0 — Tuesday 2026-11-10.** The operator posts; nothing is posted by an agent. **Tue 10 Nov, 15:00–16:00 Greece (08:00–09:00 US Eastern): Show HN** (link the repo, the HN text as first comment, stay 2 h to answer). **Tue ~18:00–19:00 Greece: X thread** with `docs/assets/real-run.gif` on the first tweet. **Wed 11 Nov: r/ClaudeCode** (check the sidebar rules and flair; not r/ClaudeAI again so soon, at most a short 0.2.0 update there a week later). **Thu 12 Nov: LinkedIn.** **From Fri 13 Nov: one card a day** from `docs/cards/` on X and LinkedIn. **~17 Nov: awesome-claude-code** (L1, web issue form only). Drafts: `.launch/launch-posts.md` in this checkout, LOCAL ONLY (excluded via `.git/info/exclude`; never commit a pre-launch copy). Every post links `https://intotheveil.github.io/brain-kit/#doctor`. Afterwards, record what was posted where, plus stars and HN rank, in §6. **OVERDUE as of 2026-12-27: no Show HN exists for this repo and no star is dated after 2026-11-06, so the plan appears not to have run. Needs a new date from the operator, or closing as dropped.** | open | 2026-11-05 |
 | L10 | 🔵 | idea | `setup` could add a `.gitattributes` line forcing LF on `.claude/hooks/*.sh` (CRLF breaks bash hooks on Windows checkouts with autocrlf). Also carry back upstream: verify-kit's "BRAIN.md §N is not a CLAUDE.md citation" filter and the generalized §10 wording. **Seen for real 2026-11-05:** committing a `setup`-installed repo on this machine (`core.autocrlf=true`) warned "LF will be replaced by CRLF" for every `.claude/hooks/*.sh`. | open | 2026-11-05 |
 
 ---
@@ -128,6 +137,12 @@ a stranger in one command.
   machine-hardware note naming private game projects was added here by a fleet-wide brain update;
   it sat in a public repo until 2026-11-05. Anything broadcast to "every brain" must skip this one.
   The CI leak scan only matches a fixed pattern, so it could not catch names it did not know.
+  **IT HAPPENED AGAIN on 2026-12-23:** a fleet-wide "local model available" note went into §2 with a
+  private machine name, a local endpoint and an absolute local path, marked `[skip ci]`, and was
+  public for 4 days until removed on 2026-12-27. Writing the rule here did not stop the broadcast,
+  because the broadcaster does not read this file first. The fix belongs UPSTREAM: the broadcast
+  tool needs a skip list with this repo on it. Until then, check `git log` for `docs(brain)` commits
+  you did not make at the start of every session here.
 
 - **🔴 A HEREDOC-FED SCRIPT CAN TURN `\n` INTO A REAL NEWLINE.** On 2026-11-05 a Python one-off fed
   through a Bash heredoc wrote a literal line break where the source said `'\n'` (and a `\1` in the
@@ -198,6 +213,18 @@ a stranger in one command.
 ---
 
 ## 6. CHANGELOG
+
+### 2026-12-27 — status check after 52 quiet days
+- Did: re-verified everything from outside the working tree. npm: all three packages 0.2.0.
+  `verify-published.sh` 59/0, `test-kit.mjs` 31/0, weekly CI green, site 200, release v0.2.0 is
+  Latest, social preview still custom. GitHub: 4 stars, 1 fork, 1 watcher, 0 issues, 0 PRs.
+- Found: no sign the 2026-11-10 launch ran (no Show HN in HN search, last star 2026-11-06). L9
+  marked overdue, not closed: only the operator knows what was posted elsewhere.
+- Removed: the 2026-12-23 fleet note in §2 (commit b9a332b), which broke non-negotiable 2. It
+  stays in git history; it held no secret and no private project name, so history was not rewritten.
+- Resolved: `doctor` scored this repo 92 for a 52-day-old "Last updated". It was right again.
+- Left off: waiting on the operator for a launch date (L9). Agent work available without them:
+  L10 (`.gitattributes` LF for hooks). Upstream owes a broadcast skip list (§5 first entry).
 
 ### 2026-11-05 — launch kit: browser doctor, a real run, share cards, release
 - Did: split `doctor` into a pure `lib/diagnose.mjs` + fs/render `lib/doctor.mjs` (behaviour
