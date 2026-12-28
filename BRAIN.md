@@ -262,7 +262,10 @@ a stranger in one command.
   earlier "holiday traffic" reason was an assumption.
 - **Posted on r/ClaudeCode by the operator** (flair Built with Claude; link not recorded yet).
 - **No X: the operator does not use it.** Channels left: Show HN, then LinkedIn. This overrides L9's X steps.
-- Left off: check stars and GitHub traffic after the Reddit post; Show HN proposed for Tue 2027-01-05, LinkedIn
+- Reddit result (operator-reported): ~800 views, 0 comments, 1 downvote; the operator deleted the post the
+  same day. It was seen and did not land. Our read, not proven: it listed features instead of showing one
+  concrete story. Any next post leads with a single real incident; do not reuse the old text.
+- Left off: Reddit is closed (post deleted); Show HN proposed for Tue 2027-01-05, LinkedIn
   Thu 7 Jan (L9). The operator writes the HN text personally, and re-uploads the social preview (L16). Remove the [0.3.0] marks.
 
 ### 2026-12-27 — status check after 52 quiet days
