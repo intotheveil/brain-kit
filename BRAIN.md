@@ -8,7 +8,7 @@
 > Yes, this repo keeps the discipline it ships. A kit that told you to keep a brain while keeping
 > none would be worth exactly what it cost you.
 
-**Last updated:** 2026-12-28 by Claude Code (Opus 5.6, Windows desktop) — **0.3.0 built and pushed: `playbook`, a library of recipes shared across repos, plus LF-safe hooks from `setup`. NOT on npm yet: waits for the operator's publish (L14).** Previously 2026-12-27 (Fable 5.2) — **status check, 52 days after the last entry: everything published is still green (verify-published 59/0, test-kit 31/0, weekly CI green, site 200), 4 stars, 1 fork, and NO public trace of the 2026-11-10 launch (L9 overdue). A private fleet note that had been pasted into §2 was removed.** Previously 2026-11-05 (Opus 5.5) — **launch kit: in-browser doctor on the site (shared `lib/diagnose.mjs`), a REAL-run recording (60 → 85 from one real Claude session), og/social preview cards, 19 Hall of Gotchas cards. v0.2.0 GitHub release published (tag at the npm gitHead).** Before that, same day: **0.2.0 built: the crew ships, `setup` + `doctor`, drift ported, receipts + Hall of Gotchas, animated README, GitHub Pages site in `docs/`. `agent-brain-kit` + `claude-brain-kit` 0.2.0 LIVE on npm, all three packages (verify-published 59/0, CI green).** Previously 2026-10-17 — core ported, README example, v0.1.0 release, r/ClaudeAI post made by the operator. Previously 2026-09-13 — **published.** Public on
+**Last updated:** 2026-12-28 by Claude Code (Opus 5.6, Windows desktop) — **0.3.0 LIVE on npm (all three packages, verify-published 64/0/0) and released on GitHub: `playbook`, a library of recipes shared across repos, plus LF-safe hooks from `setup`.** Previously 2026-12-27 (Fable 5.2) — **status check, 52 days after the last entry: everything published is still green (verify-published 59/0, test-kit 31/0, weekly CI green, site 200), 4 stars, 1 fork, and NO public trace of the 2026-11-10 launch (L9 overdue). A private fleet note that had been pasted into §2 was removed.** Previously 2026-11-05 (Opus 5.5) — **launch kit: in-browser doctor on the site (shared `lib/diagnose.mjs`), a REAL-run recording (60 → 85 from one real Claude session), og/social preview cards, 19 Hall of Gotchas cards. v0.2.0 GitHub release published (tag at the npm gitHead).** Before that, same day: **0.2.0 built: the crew ships, `setup` + `doctor`, drift ported, receipts + Hall of Gotchas, animated README, GitHub Pages site in `docs/`. `agent-brain-kit` + `claude-brain-kit` 0.2.0 LIVE on npm, all three packages (verify-published 59/0, CI green).** Previously 2026-10-17 — core ported, README example, v0.1.0 release, r/ClaudeAI post made by the operator. Previously 2026-09-13 — **published.** Public on
 GitHub (MIT) and live on npm as three packages, verified from the registry by a 39-check harness.
 **Zero stars, zero users, hours old** — which is the honest state and also what blocks the curated
 lists (§4 L1).
@@ -97,11 +97,9 @@ a stranger in one command.
 
 ## 3. CURRENT STATE
 
-- **🟡 0.3.0 is on `main`, NOT on npm** (L14). `test-kit.mjs` 45/0; the published harness run against
-  local tarballs of all three 0.3.0 packages 64/0. Against the registry it is 59/0 with 1 SKIP (the
-  playbook section skips itself while the published version is 0.2.x). The README and site already
-  describe `playbook`, marked "new in 0.3.0".
-- **🟢 0.2.0 on npm, all three packages:** `agent-brain-kit` 05:43 UTC, `claude-brain-kit`, and
+- **🟢 0.3.0 on npm, all three packages** (2026-12-28, gitHead c3482bf), GitHub release v0.3.0.
+  `verify-published.sh` 64/0/0 against the registry; `test-kit.mjs` 45/0.
+- **Previously, 0.2.0 on npm:** `agent-brain-kit` 05:43 UTC, `claude-brain-kit`, and
   `@alexadamis/brain-kit` 05:45 UTC (depends on `^0.2.0`), all 2026-11-05. `verify-published.sh`
   59/0; CI both jobs green.
 - **🟢 Landing page LIVE** at https://intotheveil.github.io/brain-kit/ (Pages, legacy build from
@@ -140,7 +138,8 @@ a stranger in one command.
 | L9  | 🟡 | task | **LAUNCH 0.2.0 — Tuesday 2026-11-10.** The operator posts; nothing is posted by an agent. **Tue 10 Nov, 15:00–16:00 Greece (08:00–09:00 US Eastern): Show HN** (link the repo, the HN text as first comment, stay 2 h to answer). **Tue ~18:00–19:00 Greece: X thread** with `docs/assets/real-run.gif` on the first tweet. **Wed 11 Nov: r/ClaudeCode** (check the sidebar rules and flair; not r/ClaudeAI again so soon, at most a short 0.2.0 update there a week later). **Thu 12 Nov: LinkedIn.** **From Fri 13 Nov: one card a day** from `docs/cards/` on X and LinkedIn. **~17 Nov: awesome-claude-code** (L1, web issue form only). Drafts: `.launch/launch-posts.md` in this checkout, LOCAL ONLY (excluded via `.git/info/exclude`; never commit a pre-launch copy). Every post links `https://intotheveil.github.io/brain-kit/#doctor`. Afterwards, record what was posted where, plus stars and HN rank, in §6. **OVERDUE as of 2026-12-27: no Show HN exists for this repo and no star is dated after 2026-11-06, so the plan appears not to have run. Needs a new date from the operator, or closing as dropped.** **2026-12-28: the operator confirmed "after new year"; the exact day below is still the agent's suggestion. Same order, one cycle later. Tue 5 Jan 2027 15:00–16:00 Greece Show HN, then X the same evening; Wed 6 Jan r/ClaudeCode; Thu 7 Jan LinkedIn; cards daily from Fri 8 Jan; awesome-claude-code about 12 Jan. Avoids the 28 Dec to 1 Jan holiday week. The drafts were updated to match and no longer say "four months": they say "since July" and date the numbers to November, so they do not go stale again.** | open | 2026-11-05 |
 | L10 | 🔵 | idea | ~~`setup` could force LF on the hooks~~ **DONE 2026-12-28** (`.claude/hooks/.gitattributes`; proven by an autocrlf clone: 0 of 7 hooks CRLF, control 7 of 7 agent files CRLF). **Still open: carry back upstream** that fix, and verify-kit's "BRAIN.md §N is not a CLAUDE.md citation" filter and the generalized §10 wording. **Seen for real 2026-11-05:** committing a `setup`-installed repo on this machine (`core.autocrlf=true`) warned "LF will be replaced by CRLF" for every `.claude/hooks/*.sh`. | open | 2026-11-05 |
 | L13 | 🔵 | idea | ~~A shared library of proven recipes~~ — **CLOSED 2026-12-28: built as `playbook` (§2), on the operator's go.** Architecture only: format, commands and rules are new code; all three example recipes come from THIS repo's public history. No private content, name or count was published. | closed | 2026-12-28 |
-| L14 | 🟠 | task | **Operator: publish 0.3.0 to npm BEFORE the launch, in this order** (a real terminal, after `npm login`): `npm publish` in the repo root; then in `packages/claude-brain-kit`; then in `packages/brain-kit-scoped`. The aliases depend on `^0.3.0`, so publishing them first ships something uninstallable (L5). Then `bash test/verify-published.sh` must say 64/0/0, and a `v0.3.0` GitHub release. | open | 2026-12-28 |
+| L14 | 🟠 | task | ~~Publish 0.3.0 to npm before the launch~~ — **CLOSED 2026-12-28.** The operator approved the login; all three published in order and verified 64/0/0 from the registry. | closed | 2026-12-28 |
+| L15 | 🔵 | idea | **Stats** (operator asked, 2026-12-28). Agent's view: (a) recount the receipts before launch, they are from 2026-11-05; (b) later, a `stats` command that gives anyone the same counts for their own repos. The counts show USE, not time saved, which was never measured: do not claim it. Not started, waits for the operator's answer. | open | 2026-12-28 |
 
 ---
 
@@ -239,8 +238,12 @@ a stranger in one command.
   `BRAIN_DISCIPLINE.md`. CORE §0 left alone on purpose: changing it marks every composed repo DRIFTED.
 - Did: `setup` writes `.claude/hooks/.gitattributes` (18 files now; the real-run GIF shows 17, true of
   the 0.2.0 it recorded). Launch drafts mention the playbook.
-- Left off: L14, the operator's npm publish, then the launch (L9), working date Tue 2027-01-05. If the
-  publish slips, use the drafts' 0.2.0 fallback: leave out the lines marked [0.3.0].
+- Published the same day. An agent cannot do npm's browser approval, but it can open a real terminal
+  window that waits for ENTER, logs in, then publishes in order with retries. The first try timed out
+  because the login started before anyone was there to approve it. After the publish, reads showed
+  0.2.0 for several minutes (§5, registry lag); waiting was right, publishing again would not have been.
+- Left off: the operator's answer on L15 (recount the receipts?), then the launch (L9), working date
+  Tue 2027-01-05. Remove the [0.3.0] marks from the drafts before posting.
 
 ### 2026-12-27 — status check after 52 quiet days
 - Did: re-verified everything from outside the working tree. npm: all three packages 0.2.0.
