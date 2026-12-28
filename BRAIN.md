@@ -260,8 +260,10 @@ a stranger in one command.
 - Operator asked why not launch now. Show HN data for ONE past winter (posts reaching 10+ points):
   28-31 Dec 34 of 493 (6.9%), 5-7 and 13 Jan 59 of 702 (8.4%). A small edge, not proof. The agent's
   earlier "holiday traffic" reason was an assumption.
-- Left off: the operator picks the date (L9; suggested: r/ClaudeCode first, Show HN Tue 2027-01-05), writes
-  the HN text personally, and re-uploads the social preview (L16). Remove the [0.3.0] marks.
+- **Posted on r/ClaudeCode by the operator** (flair Built with Claude; link not recorded yet).
+- **No X: the operator does not use it.** Channels left: Show HN, then LinkedIn. This overrides L9's X steps.
+- Left off: check stars and GitHub traffic after the Reddit post; Show HN proposed for Tue 2027-01-05, LinkedIn
+  Thu 7 Jan (L9). The operator writes the HN text personally, and re-uploads the social preview (L16). Remove the [0.3.0] marks.
 
 ### 2026-12-27 — status check after 52 quiet days
 - Did: re-verified everything from outside the working tree. npm: all three packages 0.2.0.
