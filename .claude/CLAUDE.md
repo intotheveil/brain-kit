@@ -91,8 +91,10 @@ one source of truth, and it is the brain.
 ## 8. Commands
 
 ```
-verify:   bash test/verify-published.sh     # 39 checks against the PUBLISHED packages
+verify:   bash test/verify-published.sh     # checks the PUBLISHED packages, not this tree
 compose:  node kit.mjs init|compose|apply|check <repo> [--fleet-root DIR]
+playbook: node kit.mjs playbook check --dir examples/playbook
+tests:    node test/test-kit.mjs
 hooks:    bash sync-hooks.sh [fleet-root] [--dry-run]
 kit:      bash verify-kit.sh [fleet-root]
 pack:     npm pack --dry-run                # what actually ships — check before publishing

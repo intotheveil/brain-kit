@@ -134,6 +134,7 @@ footer{padding:48px 0;color:var(--mute);font-size:14px;text-align:center}
     <div class="logo">brain<span>-kit</span></div>
     <div class="links">
       <a href="#crew">Crew</a>
+      <a href="#playbook" class="hide-sm">Playbook</a>
       <a href="#doctor">Doctor</a>
       <a href="#receipts" class="hide-sm">Receipts</a>
       <a href="#gotchas" class="hide-sm">Gotchas</a>
@@ -229,7 +230,21 @@ footer{padding:48px 0;color:var(--mute);font-size:14px;text-align:center}
   </div>
 </section>
 
-<section class="alt" id="doctor">
+<section id="playbook" class="alt">
+  <div class="wrap">
+    <h2 class="reveal">A brain remembers one repo. A playbook remembers all of them.</h2>
+    <p class="sub reveal">One folder per recipe that worked: its scripts, its gotchas, and what to change when you reuse it. The status has to be earned.</p>
+    <div class="grid g3">
+      <div class="card reveal"><span class="tag ok">proven</span><h3>It worked, and here is the evidence</h3><p>A commit, a shipped output or a passing run. Without one, the check refuses the word.</p></div>
+      <div class="card reveal"><span class="tag">partial · written-only</span><h3>Honest about the rest</h3><p>Every new recipe starts as written-only. Nobody mistakes a plan for something that ran.</p></div>
+      <div class="card reveal"><span class="tag gate">abandoned</span><h3>Dead ends stay, with the reason</h3><p>The one you delete is the one your next project walks into.</p></div>
+    </div>
+    <pre class="reveal"><code>npx agent-brain-kit playbook init</code></pre>
+    <p class="sub reveal"><a href="https://github.com/intotheveil/brain-kit/blob/main/examples/playbook/INDEX.md">See a small one, made while building this kit</a>. New in 0.3.0.</p>
+  </div>
+</section>
+
+<section id="doctor">
   <div class="wrap">
     <h2 class="reveal">Is your agent's memory healthy? Find out here.</h2>
     <p class="sub reveal">This is the real <code>doctor</code>, the same code the CLI runs, here in your browser. Enter any public GitHub repo, or paste your own <code>BRAIN.md</code> and <code>CLAUDE.md</code> / <code>AGENTS.md</code>. Pasted text never leaves this page.</p>

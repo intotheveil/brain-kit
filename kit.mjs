@@ -15,6 +15,9 @@
 //                                 hooks and their settings wiring. Never overwrites a file.
 //   node kit.mjs doctor [dir]     grade a repo's brain health, score out of 100.
 //
+// Commands — what worked, shared ACROSS repos:
+//   node kit.mjs playbook <init|new|index|check>   a library of recipes with evidence.
+//
 // Commands — many repos, one shared constitution:
 //   node kit.mjs init    <repo>   propose .claude/CLAUDE.project.md (never writes CLAUDE.md)
 //   node kit.mjs compose <repo>   print the composed CLAUDE.md to stdout
@@ -41,14 +44,15 @@ const die = (msg, code = 1) => { console.error(msg); process.exit(code); };
 const USAGE = `usage:
   agent-brain-kit setup  [dir] [--full] [--no-crew] [--no-hooks] [--dry-run]
   agent-brain-kit doctor [dir] [--json]
+  agent-brain-kit playbook <init|new|index|check> [--dir DIR]
   agent-brain-kit <init|compose|apply|check> <repo> [--fleet-root DIR]`;
 
 if (cmd === '--help' || cmd === '-h' || cmd === 'help') { console.log(USAGE); process.exit(0); }
 
-// setup and doctor work on ONE directory (default: cwd) and take no fleet root, so they are
+// setup, doctor and playbook work on ONE directory and take no fleet root, so they are
 // dispatched before the <repo> resolution below, which they would otherwise trip over.
-if (cmd === 'setup' || cmd === 'doctor') {
-  const mod = await import(cmd === 'setup' ? './lib/setup.mjs' : './lib/doctor.mjs');
+if (cmd === 'setup' || cmd === 'doctor' || cmd === 'playbook') {
+  const mod = await import(`./lib/${cmd}.mjs`);
   process.exit(await mod.run(argv.slice(1), KIT));
 }
 

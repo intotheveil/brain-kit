@@ -105,9 +105,10 @@ npx agent-brain-kit setup
   created  .claude/CLAUDE.md            brain loop
   created  .claude/agents/              7 agents: builder, explore, planner, qa, researcher, reviewer, test-writer
   created  .claude/hooks/               7 hooks: _json, brain-check, format, guard, notify, secret-scan, subagent-gate
+  created  .claude/hooks/.gitattributes keeps hooks LF on Windows
   created  .claude/settings.json        6 hooks wired
 
-  17 created · 0 kept · 0 merged
+  18 created · 0 kept · 0 merged
 
 Next:
   1. Open Claude Code in this repo and ask it to "fill BRAIN.md §1–§2 from the codebase".
@@ -186,6 +187,37 @@ in parallel each get their own git worktree, and the gate hook takes a lock and 
 second one starts in the same tree.
 
 `sync-agents.sh` keeps the crew identical across many repos.
+
+---
+
+## The playbook: what worked, across all your repos
+
+A brain remembers **one** repo. It cannot tell the next project that you already solved this. The
+playbook can: one folder per recipe that worked, with its scripts, its gotchas, and what to change
+when you reuse it. *(New in 0.3.0.)*
+
+```bash
+npx agent-brain-kit playbook init                    # start a playbook in ./playbook
+npx agent-brain-kit playbook new npm/verify-package  # add a recipe from the template
+npx agent-brain-kit playbook index                   # regenerate INDEX.md
+npx agent-brain-kit playbook check                   # fail on a bad recipe or a stale index
+```
+
+Every recipe carries a status, and the status has to be earned:
+
+| status | means | `check` insists on |
+|---|---|---|
+| `proven` | it worked for real | **evidence**: a commit, a shipped output, a passing run |
+| `partial` | some of it worked | |
+| `written-only` | nobody has run it for real (where every new recipe starts) | |
+| `abandoned` | it does not work, and it stays so nobody tries it again | **why** |
+
+`check` also fails on unfilled template text, a missing Gotchas section, a stale index, and
+key-shaped strings: recipes get copied between repos, and a secret would travel with them. Keep the
+playbook in its own repo and point at it with `--dir`, or keep it inside a monorepo.
+
+👉 **[A small playbook with three recipes](examples/playbook/INDEX.md)**: two proven, one abandoned, all
+from building this kit.
 
 ---
 
@@ -287,8 +319,8 @@ edited. CI runs it weekly against the registry.
 
 - **The hooks and the crew are Claude-Code-specific; the method is not.** `BRAIN.md` and the loop work
   with any agent.
-- **Hooks are bash.** Fine on macOS, Linux, and Git Bash on Windows. Keep them LF: a CRLF checkout
-  breaks bash.
+- **Hooks are bash.** Fine on macOS, Linux, and Git Bash on Windows. A CRLF checkout breaks bash, so
+  `setup` adds a `.gitattributes` inside `.claude/hooks/` that keeps them LF (since 0.3.0).
 - **`CLAUDE.core.md` is opinionated**: independent QA before a phase is claimed, conventional commits,
   RLS on tenant tables, no self-certification. Read it before adopting it (`setup` only installs it with
   `--full`). Deviating is expected; deviating *silently* is the thing it forbids.

@@ -44,6 +44,9 @@ jobs:
       - name: kit.mjs unit tests
         run: node test/test-kit.mjs
 
+      - name: the example playbook passes its own check
+        run: node kit.mjs playbook check --dir examples/playbook
+
       - name: package manifests are valid JSON
         run: |
           set -e
@@ -58,7 +61,8 @@ jobs:
           # checkout and breaks `setup` for everyone who installs from npm.
           npm pack --dry-run 2>&1 | tee pack.txt >/dev/null
           miss=0
-          for f in kit.mjs lib/setup.mjs lib/doctor.mjs lib/blocks.mjs lib/term.mjs \
+          for f in kit.mjs lib/setup.mjs lib/doctor.mjs lib/blocks.mjs lib/term.mjs lib/playbook.mjs \
+                   templates/playbook/README.template.md templates/playbook/recipe.template.md \
                    templates/BRAIN.template.md templates/settings.template.json \
                    hooks/guard.sh hooks/subagent-gate.sh \
                    agents/builder.md agents/explore.md agents/planner.md agents/qa.md \

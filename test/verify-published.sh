@@ -165,6 +165,33 @@ node "$IMPL/kit.mjs" doctor empty >/dev/null 2>&1; RC=$?
 OUT=$(node "$ROOT/node_modules/claude-brain-kit/bin.mjs" doctor one 2>&1)
 echo "$OUT" | grep -qE "[0-9]+/100" && ok "an alias runs doctor too" || bad "alias doctor" "$OUT"
 
+hdr "14. playbook: a recipe library that refuses unproven claims"
+# Added in 0.3.0. Until that version is on the registry this is a SKIP that says so: neither a red
+# run for a package that is not out yet, nor a silent pass.
+if [ ! -f "$IMPL/lib/playbook.mjs" ]; then
+  case "$V" in
+    0.1.*|0.2.*) skip "playbook" "published v$V predates it; needs 0.3.0" ;;
+    *) bad "playbook" "v$V should ship lib/playbook.mjs" ;;
+  esac
+else
+  node "$IMPL/kit.mjs" playbook init --dir pb >/dev/null 2>&1
+  [ -f pb/README.md ] && [ -f pb/INDEX.md ] && ok "playbook init wrote README and INDEX" || bad "playbook init" "files missing"
+  node "$IMPL/kit.mjs" playbook check --dir pb >/dev/null 2>&1; RC=$?
+  [ "$RC" -eq 2 ] && ok "an empty playbook is inconclusive, not a pass" || bad "empty playbook" "exit $RC"
+  node "$IMPL/kit.mjs" playbook new web/demo --dir pb >/dev/null 2>&1
+  node "$IMPL/kit.mjs" playbook index --dir pb >/dev/null 2>&1
+  R=pb/recipes/web/demo/README.md
+  node "$IMPL/kit.mjs" playbook check --dir pb >/dev/null 2>&1; RC=$?
+  [ "$RC" -eq 1 ] && ok "an unfilled recipe fails" || bad "unfilled recipe" "exit $RC"
+  sed -i -E 's@<TODO[^>]*>@filled@g; s@^status:.*@status: proven@' "$R"
+  node "$IMPL/kit.mjs" playbook index --dir pb >/dev/null 2>&1
+  OUT=$(node "$IMPL/kit.mjs" playbook check --dir pb 2>&1)
+  echo "$OUT" | grep -q "no evidence" && ok "'proven' without evidence is refused" || bad "evidence gate" "$OUT"
+  sed -i 's@^evidence:.*@evidence: a passing run@' "$R"
+  node "$IMPL/kit.mjs" playbook index --dir pb >/dev/null 2>&1
+  OUT=$(node "$IMPL/kit.mjs" playbook check --dir pb 2>&1) && ok "with evidence it passes" || bad "playbook check" "$OUT"
+fi
+
 hdr "RESULT"
 echo "  PASS=$PASS  FAIL=$FAIL  SKIP=$SKIP"
 [ "$FAIL" -eq 0 ] && echo "  ✅ ALL CHECKS PASSED against the PUBLISHED packages" || echo "  ❌ $FAIL CHECK(S) FAILED"

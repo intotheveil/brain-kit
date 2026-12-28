@@ -463,6 +463,106 @@ await (async () => {
   } catch (err) { console.log(`  FAIL  ${name}\n        ${err.message}`); failed += 1; }
 })();
 
+// ── playbook ─────────────────────────────────────────────────────────────────────────────
+const pb = (d, ...args) => cli(['playbook', ...args, '--dir', d]);
+/** A valid playbook with one recipe; `edit` changes the recipe text before indexing. */
+function playbook(edit = (s) => s, reindex = true) {
+  const d = join(tempDir('kit-pb-'), 'pb');
+  pb(d, 'init');
+  pb(d, 'new', 'web/demo');
+  const readme = join(d, 'recipes', 'web', 'demo', 'README.md');
+  const good = readFileSync(readme, 'utf8').replace(/<TODO[^>]*>/g, 'filled')
+    .replace(/^status:.*$/m, 'status: proven').replace(/^evidence:.*$/m, 'evidence:\n  - commit abc, PR #12');
+  writeFileSync(readme, good, 'utf8');
+  pb(d, 'index');
+  writeFileSync(readme, edit(good), 'utf8');
+  if (reindex) pb(d, 'index');
+  return { d, readme };
+}
+const refuses = (edit, re) => {
+  const r = pb(playbook(edit).d, 'check');
+  assert(r.code === 1 && re.test(r.out), `exit ${r.code}: ${r.out}`);
+};
+
+check('playbook: a filled recipe with evidence passes, also with CRLF files', () => {
+  const { d, readme } = playbook();
+  let r = pb(d, 'check');
+  assert(r.code === 0, r.out);
+  for (const f of [readme, join(d, 'INDEX.md')]) writeFileSync(f, readFileSync(f, 'utf8').replace(/\n/g, '\r\n'), 'utf8');
+  r = pb(d, 'check');
+  assert(r.code === 0, `CRLF broke it: ${r.out}`);
+});
+check('playbook: a fresh template fails until it is filled', () => {
+  const d = join(tempDir('kit-pb-'), 'pb');
+  pb(d, 'init'); pb(d, 'new', 'web/demo'); pb(d, 'index');
+  const r = pb(d, 'check');
+  assert(r.code === 1 && /TODO/.test(r.out), `exit ${r.code}: ${r.out}`);
+});
+check('playbook: "proven" with no evidence is refused', () => refuses((s) => s.replace(/evidence:\n.*\n/, 'evidence:\n'), /no evidence/));
+check('playbook: "abandoned" must say why', () => refuses((s) => s.replace('status: proven', 'status: abandoned'), /no "why"/));
+check('playbook: unknown status, wrong slug and impossible date are refused', () => {
+  refuses((s) => s.replace('status: proven', 'status: works'), /not one of/);
+  refuses((s) => s.replace('slug: demo', 'slug: other'), /slug says/);
+  refuses((s) => s.replace(/updated: .*/, 'updated: 2026-02-30'), /not a YYYY-MM-DD/);
+});
+check('playbook: a missing Gotchas section is refused', () => refuses((s) => s.replace('## Gotchas', '## Notes'), /no "## Gotchas"/));
+check('playbook: an env VALUE is refused, a name is not', () => {
+  refuses((s) => s.replace('env: []', 'env: [API_KEY=hello]'), /NAMES only/);
+  const r = pb(playbook((s) => s.replace('env: []', 'env: [API_KEY]')).d, 'check');
+  assert(r.code === 0, r.out);
+});
+check('playbook: a key in src/ is caught, and never printed', () => {
+  const { d, readme } = playbook();
+  const key = 'ghp' + '_' + 'a1B2'.repeat(9); // built here so no key-shaped string is in the repo
+  writeFileSync(join(dirname(readme), 'src', 'go.sh'), `#!/bin/sh\nT=${key}\n`, 'utf8');
+  const r = pb(d, 'check');
+  assert(r.code === 1 && /src\/go\.sh:2/.test(r.out), `exit ${r.code}: ${r.out}`);
+  assert(!r.out.includes(key), 'the key itself was printed');
+});
+check('playbook: a stale index fails, and index repairs it', () => {
+  const { d } = playbook((s) => s.replace('title: filled', 'title: a | b'), false);
+  let r = pb(d, 'check');
+  assert(r.code === 1 && /stale/.test(r.out), `exit ${r.code}: ${r.out}`);
+  pb(d, 'index');
+  r = pb(d, 'check');
+  assert(r.code === 0, r.out);
+  assert(readFileSync(join(d, 'INDEX.md'), 'utf8').includes('[a \\| b]'), 'a pipe in a title breaks the table row');
+});
+check('playbook: a recipe placed one level too high is reported, not skipped', () => {
+  const { d, readme } = playbook();
+  writeFileSync(join(d, 'recipes', 'web', 'README.md'), readFileSync(readme, 'utf8'), 'utf8');
+  const r = pb(d, 'check');
+  assert(r.code === 1 && /directly under/.test(r.out), `exit ${r.code}: ${r.out}`);
+});
+check('playbook: empty, missing or unnamed is exit 2, never a pass', () => {
+  const d = join(tempDir('kit-pb-'), 'pb');
+  assert(pb(d, 'check').code === 2, 'missing playbook');
+  pb(d, 'init');
+  assert(pb(d, 'check').code === 2, 'empty playbook');
+  assert(pb('', 'check').code === 2, 'empty --dir');
+});
+check('playbook: init and new never overwrite; new stays inside the playbook', () => {
+  const { d, readme } = playbook();
+  const before = readFileSync(readme, 'utf8');
+  writeFileSync(join(d, 'README.md'), 'mine', 'utf8');
+  pb(d, 'init');
+  assert(readFileSync(join(d, 'README.md'), 'utf8') === 'mine', 'init overwrote README.md');
+  assert(pb(d, 'new', 'web/demo').code === 1 && readFileSync(readme, 'utf8') === before, 'new overwrote a recipe');
+  for (const p of ['../x', 'web/../..', 'web/a/b', 'Web/x', 'web']) assert(pb(d, 'new', p).code === 2, `accepted ${p}`);
+});
+check('the example playbook passes its own check', () => {
+  const r = pb(join(KIT, '..', 'examples', 'playbook'), 'check');
+  assert(r.code === 0, r.out);
+});
+
+check('setup keeps the hooks LF, and leaves the root .gitattributes alone', () => {
+  const d = tempDir('kit-setup-');
+  writeFileSync(join(d, '.gitattributes'), '*.png binary\n', 'utf8');
+  cli(['setup', d]);
+  assert(/\*\.sh text eol=lf/.test(readFileSync(join(d, '.claude', 'hooks', '.gitattributes'), 'utf8')), 'no LF rule');
+  assert(readFileSync(join(d, '.gitattributes'), 'utf8') === '*.png binary\n', 'root file changed');
+});
+
 for (const r of roots) rmSync(r, { recursive: true, force: true });
 
 console.log('--------------------------------------------------------------');

@@ -45,6 +45,13 @@ There is no more "let me write a handover because this chat got too big." The br
 handover, continuously. A new chat reads BRAIN.md and is immediately as informed as the chat
 that got too big. Start new chats freely — nothing is lost.
 
+## The playbook (optional — if you keep one)
+
+The brain is one repo's memory. If you also keep a playbook of recipes shared between repos
+(`agent-brain-kit playbook`), two lines join the loop: before building something that may exist
+already, read its `INDEX.md`; when something works and another project could use it, add it as a
+recipe, with the evidence that it worked.
+
 ## Telemetry fix ledger (optional — close the loop on every production error)
 
 Skip this section if you have no production error reporting. If you do — Sentry, a `fleet_errors`
