@@ -77,9 +77,12 @@ a stranger in one command.
   `.claude/.no-crew-hooks`; refuses an empty dir arg. **`doctor [dir]`** scores out of 100 (exists 10,
   sections 15, §1-§2 filled 10, last updated 10, gotchas 15, changelog 10, left-off 5, §4 table 5,
   loop in CLAUDE.md/AGENTS.md 15, size 5; crew informational), `--json`, exit 0 at >= 70.
-- **The receipts numbers** (`docs/receipts.md`, landing page, README) were counted read-only from
-  the private fleet on 2026-11-05 by a script kept OUTSIDE this repo. Refresh them by re-counting,
-  never by editing one place: they appear in three files.
+- **The receipts numbers** were recounted read-only on 2026-12-28. The scripts are in `.launch/` (local
+  only, they hold private paths): `count-fleet.mjs <as-of ISO date> <out.json>`, `count-logs.mjs <dir>`
+  (reads nov.json + dec.json there), `list-qa-failures.mjs`. They read git history as of a date, so a
+  new count can be checked against an old one. The numbers live in `docs/receipts.md`, `docs/index.html`
+  (stats, lede, og:image:alt), `README.md` (table + Provenance), `scripts/cards/card.html` (then
+  re-render; only og.png and social-preview.png change).
 - **THREE NPM NAMES, ONE IMPLEMENTATION.** `agent-brain-kit` holds the code. `claude-brain-kit` and
   `@alexadamis/brain-kit` are three-line packages that depend on it and `import
   'agent-brain-kit/kit.mjs'`. **The unscoped name `brain-kit` is UNOBTAINABLE** — see §5.
@@ -139,11 +142,20 @@ a stranger in one command.
 | L10 | 🔵 | idea | ~~`setup` could force LF on the hooks~~ **DONE 2026-12-28** (`.claude/hooks/.gitattributes`; proven by an autocrlf clone: 0 of 7 hooks CRLF, control 7 of 7 agent files CRLF). **Still open: carry back upstream** that fix, and verify-kit's "BRAIN.md §N is not a CLAUDE.md citation" filter and the generalized §10 wording. **Seen for real 2026-11-05:** committing a `setup`-installed repo on this machine (`core.autocrlf=true`) warned "LF will be replaced by CRLF" for every `.claude/hooks/*.sh`. | open | 2026-11-05 |
 | L13 | 🔵 | idea | ~~A shared library of proven recipes~~ — **CLOSED 2026-12-28: built as `playbook` (§2), on the operator's go.** Architecture only: format, commands and rules are new code; all three example recipes come from THIS repo's public history. No private content, name or count was published. | closed | 2026-12-28 |
 | L14 | 🟠 | task | ~~Publish 0.3.0 to npm before the launch~~ — **CLOSED 2026-12-28.** The operator approved the login; all three published in order and verified 64/0/0 from the registry. | closed | 2026-12-28 |
-| L15 | 🔵 | idea | **Stats** (operator asked, 2026-12-28). Agent's view: (a) recount the receipts before launch, they are from 2026-11-05; (b) later, a `stats` command that gives anyone the same counts for their own repos. The counts show USE, not time saved, which was never measured: do not claim it. Not started, waits for the operator's answer. | open | 2026-12-28 |
+| L15 | 🔵 | idea | **Stats.** (a) Recount: **DONE 2026-12-28**. (b) Open: a `stats` command that gives anyone the same counts for their own repos. The counts show USE, not time saved, which was never measured: do not claim it. | open | 2026-12-28 |
+| L16 | 🟡 | task | **Operator: re-upload `docs/assets/social-preview.png`** in GitHub Settings > General > Social preview. The live one still shows the November numbers; there is no API for it. | open | 2026-12-28 |
 
 ---
 
 ## 5. GOTCHAS
+
+- **🔴 HACKER NEWS BANS GENERATED AND AI-EDITED TEXT** (newsguidelines.html, read 2026-12-28), posts and
+  comments alike. An agent-written Show HN draft sat in `.launch/` from 2026-11-05 until this was read.
+  For HN an agent may supply facts, never prose. Read a venue's rules before drafting for it.
+- **A REGEX COUNT OF "FAILURES" ALSO COUNTS PEOPLE TALKING ABOUT FAILURES.** 84 build-log entries matched
+  "qa ... FAILED"; read by hand, 71 were real and separate. Read the matches before publishing a count.
+- **KEEP THE SCRIPT BEHIND A PUBLISHED NUMBER.** The November counter was "kept outside the repo" and was
+  gone by December. The rewrite was trusted only after it reproduced November's figures as of that date.
 
 - **🔴 GIT BASH `grep` CANNOT SEE A CARRIAGE RETURN.** On 2026-12-28 a CRLF test reported "0 files with
   CRLF", which looked like the fix working. The control, files that had to be CRLF, also said 0. Count
@@ -242,8 +254,14 @@ a stranger in one command.
   window that waits for ENTER, logs in, then publishes in order with retries. The first try timed out
   because the login started before anyone was there to approve it. After the publish, reads showed
   0.2.0 for several minutes (§5, registry lag); waiting was right, publishing again would not have been.
-- Left off: the operator's answer on L15 (recount the receipts?), then the launch (L9), working date
-  Tue 2027-01-05. Remove the [0.3.0] marks from the drafts before posting.
+- Recounted the receipts on the operator's go: 61 repos, 5,648 brain commits (39%), ~4,250 gotchas, 71 qa
+  failures (read by hand), 447 REVISE entries, 171 days, 18,896 tests in the biggest repo. Private
+  reference library left out. Site, README, receipts, og image and drafts updated.
+- Operator asked why not launch now. Show HN data for ONE past winter (posts reaching 10+ points):
+  28-31 Dec 34 of 493 (6.9%), 5-7 and 13 Jan 59 of 702 (8.4%). A small edge, not proof. The agent's
+  earlier "holiday traffic" reason was an assumption.
+- Left off: the operator picks the date (L9; suggested: r/ClaudeCode first, Show HN Tue 2027-01-05), writes
+  the HN text personally, and re-uploads the social preview (L16). Remove the [0.3.0] marks.
 
 ### 2026-12-27 — status check after 52 quiet days
 - Did: re-verified everything from outside the working tree. npm: all three packages 0.2.0.

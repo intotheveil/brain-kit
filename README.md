@@ -33,15 +33,15 @@ Names removed, numbers not ([how each was counted](docs/receipts.md)):
 
 | | |
 |---:|---|
-| **53** | repos running the brain: web apps, a desktop app, firmware, data pipelines, research code, games in four engines |
-| **3,142** | commits that wrote a brain: about one in three of all commits |
-| **~2,600** | gotchas written down, each learned the hard way exactly once |
-| **57** | times an independent QA agent **failed work the builder had reported as done** |
-| **296** | reviewer REVISE verdicts, sent back with the exact miss |
-| **8,098** | tests in the biggest repo, built by the crew |
+| **61** | repos running the brain: web apps, a desktop app, firmware, data pipelines, research code, games in four engines |
+| **5,648** | commits that wrote a brain: more than one in three of all commits |
+| **~4,200** | gotchas written down, so the next session doesn't pay for them again |
+| **70+** | times an independent QA agent **failed work the builder had reported as done** |
+| **447** | build-log entries where a reviewer's REVISE is on record |
+| **18,896** | tests in the biggest repo, built by the crew |
 
-The crew is the part people underestimate. Without it, every one of those 57 failures would have
-been merged as "done".
+The crew is the part people underestimate. In every one of those 70+ cases the builder
+thought the work was finished.
 
 ---
 
@@ -330,7 +330,7 @@ edited. CI runs it weekly against the registry.
 
 ## Provenance
 
-Extracted from the internal kit of a private 53-repo fleet, in daily use across a desktop, a laptop
+Extracted from the internal kit of a private 61-repo fleet, in daily use across a desktop, a laptop
 and a phone. The lessons in the comments are real incidents, not hypotheticals. Names of private repos
 have been removed; the lessons have not.
 
